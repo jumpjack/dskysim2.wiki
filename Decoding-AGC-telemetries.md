@@ -39,7 +39,9 @@
 
 # Attitude #
 
-Pages 31-33 are interesting: they show log of channels 30, 31, 32 and 33, and Channel 31show status of LEM "joysticks", the "Rotation Hand Controller (RHC)" and "Translation Hand Controller (THC)" (but beware that telemetries are sent every 2 seconds):
+## Attitude commands
+
+Pages 31-33 show log of channels 30, 31, 32 and 33, and Channel 31show status of LEM "joysticks", the "Rotation Hand Controller (RHC)" and "Translation Hand Controller (THC)" (but beware that telemetries are sent every 2 seconds):
 
 ![image](https://user-images.githubusercontent.com/1620953/151947330-19a2c755-e8b6-41f1-86c9-23963b5503d0.png)
 
@@ -53,7 +55,15 @@ Pages 31-33 are interesting: they show log of channels 30, 31, 32 and 33, and Ch
  - Pitch = Q
  - Yaw = R
 
----------
+
+## Yaw, Pitch and Roll
+Yaw, Pitch and Roll are listed from page 53 to page 69, logged every 1 second rather than 2:
+ - CDUX = Yaw
+ - CDUY = Pitch
+ - CDUZ = Roll
+
+
+## Yaw rate and Pitch rate (rotational accelerations)
 
 On page 11 there are ALPHAQ and ALPHAR; from [Sunburst120/ERASABLE_ASSIGNMENTS.agc](https://github.com/virtualagc/virtualagc/blob/3577d0b1de1ac147c1710524517c563b2bfe231c/Sunburst120/ERASABLE_ASSIGNMENTS.agc) :
 
@@ -72,3 +82,6 @@ Hence:
 
  - ALPHAR = Yaw acceleration in PI/8 (Rotation around Z axis, vertical)
  - ALPHAQ = Pitch acceleration in PI/8 (Rotation around Y axis, left-right)
+
+
+
