@@ -48,6 +48,10 @@ Attitude commands are sent to the spacecraft by means of RHC (Rotation Hand Cont
 
 Pages 31-33 show log of channels 30, 31, 32 and 33; Channel 31 show status of LEM "joysticks", the "Rotation Hand Controller (RHC)" and "Translation Hand Controller (THC)", which command the RCS (reaction control thrusters) (but beware that telemetries are sent every 2 seconds, so they cannot show command execution in realtime):
 
+
+![image](https://github.com/jumpjack/dskysim/blob/main/RCS-axes.png?raw=true)
+(from https://www.mathworks.com/company/newsletters/articles/the-apollo-11-moon-landing-spacecraft-design-then-and-now.html)
+
 ![image](https://user-images.githubusercontent.com/1620953/151947330-19a2c755-e8b6-41f1-86c9-23963b5503d0.png)
 
 ![image](https://user-images.githubusercontent.com/1620953/151947795-09e8387c-c62b-439a-a9e8-6d2e303abd93.png)
