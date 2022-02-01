@@ -96,9 +96,9 @@ ALPHAR		EQUALS	OMEGAP	+4	# NO USE IN THE DIGITAL AUTOPILOT
 So if I understand correctly:
  - **ALPHAQ** and **ALPHAR**: BODY-AXIS (ROTATIONAL) ACCELERATIONS SCALED AT PI/8 (IN DESCENT)
 
-Hence:
+From comment "# TRANSFORM Y,Z CDU ERRORS TO THE Q,R-AXES." in [TRIM_GIMBAL_CONTROL_SYSTEM.agc](https://github.com/virtualagc/virtualagc/blob/89c80bbe7f1b5318acd17f0dd4725105c41a12b3/Aurora12/TRIM_GIMBAL_CONTROL_SYSTEM.agc) amd from comments "ALPHAR = Yaw acceleration in PI/8 " and "ALPHAQ = Pitch acceleration in PI/8 " we can assume that
+ - Y  <--->  Q  <---> Pitch
+ - Z  <--->  R  <---> Roll
 
- - ALPHAR = Yaw acceleration in PI/8 (Rotation around X axis, vertical)
- - ALPHAQ = Pitch acceleration in PI/8 (Rotation around Y axis, left-right)
-
+These are the rotation axis of main engine, whose rotation is of course independent of LM rotatiom.
 
