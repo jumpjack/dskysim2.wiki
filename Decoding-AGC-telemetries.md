@@ -62,7 +62,7 @@ Pages 31-33 show log of channels 30, 31, 32 and 33; Channel 31 show status of LE
 
 ### Main engine (nicknamed "bell")
 
-LM pilot can change pitch and roll of the gimbaling main engine (nicknamed "bell"); log of these commands is reported from page 34 to page 42, in channel 12:
+LM pilot can command change of pitch and roll of the gimbaling main engine (nicknamed "bell") [by up to +/- 6° in 2 directions](https://www.hq.nasa.gov/alsj/LM09_Main_Propulsion_ppMP1-22.pdf); log of these commands is reported from page 34 to page 42, in channel 12:
 
  - Bit9:  +P GMTVMCMD: Pitch gimbal trim +
  - Bit 10: -P GMTVMCMD: Pitch gimbal trim -
@@ -72,6 +72,9 @@ LM pilot can change pitch and roll of the gimbaling main engine (nicknamed "bell
 ## Attitude log
 
 ### Yaw, Pitch and Roll
+
+![Axes](https://github.com/jumpjack/dskysim/blob/main/axes.png?raw=true)
+
 Yaw, Pitch and Roll are listed from page 53 to page 69, logged every 1 second rather than 2:
  - CDUX = Yaw
  - CDUY = Pitch
@@ -95,7 +98,7 @@ So if I understand correctly:
 
 Hence:
 
- - ALPHAR = Yaw acceleration in PI/8 (Rotation around Z axis, vertical)
+ - ALPHAR = Yaw acceleration in PI/8 (Rotation around X axis, vertical)
  - ALPHAQ = Pitch acceleration in PI/8 (Rotation around Y axis, left-right)
 
 
