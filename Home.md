@@ -1,3 +1,3 @@
- - Methods of original dskysim source
+ - [Methods of original dskysim source](https://github.com/jumpjack/dskysim/wiki/Dskysim-methods)
  - [Reverse engineering and decoding](https://github.com/jumpjack/dskysim/wiki/Decoding-AGC-telemetries) of [raw Apollo 11 telemetries](http://www.ibiblio.org/apollo/Documents/apollo_11_computer_words.pdf)
  - [Original help of original dskysim](https://github.com/jumpjack/dskysim/wiki/Original-help)
