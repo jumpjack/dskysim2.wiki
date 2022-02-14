@@ -2,7 +2,15 @@ iDSKY, just like DSKYSIM, is an AGC+DSKY simulator entirely written in HTML and 
 
 ![immagine](https://user-images.githubusercontent.com/1620953/153858727-e1c37aa6-985b-45ea-8029-de56c06eb167.png)
 
-Behind the scenes, apart from the full AGC emulator, there is the code which handles the display; here it is a list of methods useful to interface the DSKY to a "telemetry replayer":
+Behind the scenes, apart from the full AGC emulator, there is the code which handles the display; here it is a list of methods useful to interface the DSKY to a "telemetry replayer". 
+
+** IMPORTANT NOTE**
+At first start, iDSKY is run into "Command Module mode", i.e. it shows the DSKY of Command Module, which lacks ALT and VEL lamps; to restart the interface in "Lunar Module mode", you must set the bit 8 of FLAGWRD 5 to 0 rather than 1; you can do it by hand by inputting a specific sequence in the DSKY, or force the contents of FLAGWRD5 and restart the page:
+
+- Set FLAGWRD5 to correct value:  `e[FLAGWRD0 + 5] = 0 << 7` (The "0" is the value of the bit; use "1" to enable the "Command Module mode"
+- Restart iDSKY: `agcInit()`
+
+See `memory.js` file, line 109 and following for detailed explanation.
 
 # display.js
 
@@ -45,11 +53,43 @@ Delete all digits of all registers.
 # dsky.js
 
 ## dskyOn(AGCname)
-AGCname = "LGC" or others
+AGCname = "LGC" for Lunar Module, "CMC" for Command Module
 
 Turns on the dsky, starting the cycle which monitors the "flash flags" (doFlashUpdate()):
 
  - FlashVN: flash verb+noun
  - FlashKeyRel: flash Key Release lamp (KEY REL)
  - FlashError: flash Operator Error lamp (OPR ERR)
+
+
+
+# pinball.js
+
+Lamps codes:
+- aVEL         = 1
+- aNO_ATT      = 2
+- aALT         = 3
+- aGIMBAL_LOCK = 4
+- aTRACKER     = 5
+- aPROG        = 6
+- aCOMP_ACTY   = 7
+- aUPLINK_ACTY = 8
+- aTEMP        = 9
+- aKEY_REL     = 1
+- aVN_FLASH    = 11
+- aOPR_ERR     = 12
+- aTEST_LIGHTS = 13
+- aSTBY        = 14
+- aRESTART     = 15
+
+
+# setAlert(lamp)
+Turn on alert lamps. Not operational if alert aTEST_LIGHTS (=13) is set to true. Alert `aTEST_LIGHTS` is on after V35E command (`beginLightTest()`). It is turned off by `endLightTest()` in `verbsReg.js`.
+
+
+# resetAlert(lamp)
+Turn off alert lamps.
+
+# testAlert(lamp)
+Returns the on/off status of the lamp
 
