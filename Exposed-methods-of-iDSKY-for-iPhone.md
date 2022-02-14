@@ -95,13 +95,13 @@ Lamps codes:
 
 (see lamps codes in section "prolog.js")
 
-# setAlert(lamp)
+## setAlert(lamp)
 Turn on alert lamps. Not operational if alert aTEST_LIGHTS (=13) is set to true. Alert `aTEST_LIGHTS` is on after V35E command (`beginLightTest()`). It is turned off by `endLightTest()` in `verbsReg.js` (V36E command).
 
 
-# resetAlert(lamp)
+## resetAlert(lamp)
 Turn off alert lamps.
 
-# testAlert(lamp)
+## testAlert(lamp)
 Returns the on/off status of the lamp
 
