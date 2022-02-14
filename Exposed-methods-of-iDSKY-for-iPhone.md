@@ -4,8 +4,8 @@ iDSKY, just like DSKYSIM, is an AGC+DSKY simulator entirely written in HTML and 
 
 Behind the scenes, apart from the full AGC emulator, there is the code which handles the display; here it is a list of methods useful to interface the DSKY to a "telemetry replayer". 
 
-** IMPORTANT NOTE**
-At first start, iDSKY is run into "Command Module mode", i.e. it shows the DSKY of Command Module, which lacks ALT and VEL lamps; to restart the interface in "Lunar Module mode", you must set the bit 8 of FLAGWRD 5 to 0 rather than 1; you can do in 3 ways:
+** IMPORTANT NOTES **
+1) At first start, iDSKY is run into "Command Module mode", i.e. it shows the DSKY of Command Module, which lacks ALT and VEL lamps; to restart the interface in "Lunar Module mode", you must set the bit 8 of FLAGWRD 5 to 0 rather than 1; you can do in 3 ways:
  - by hand, by inputting a specific verb/noun sequence in the DSKY, or force the contents of FLAGWRD5 and restart the page:
  - programmatically, at low level:
     - Set FLAGWRD5 to correct value:  `e[FLAGWRD0 + 5] = 0 << 7` (The "0" is the value of the bit; use "1" to enable the "Command Module mode"
@@ -15,6 +15,10 @@ At first start, iDSKY is run into "Command Module mode", i.e. it shows the DSKY 
     - `agcInit()`
 
 See `memory.js` file, line 109 and following for detailed explanation.
+
+2) The source code of iDSKY is not officially distributed; if you save the page locally on your PC, it will not work "out of the box", some tuning is required: 
+ - in ui.js, in the section `$(document).ready(function()` , remove everything but the method calls from `defineImages()` to `mtInit()`
+ - still in ui.js, change the content of `imgDir` variable to "iDSKY_files/", the folder where the images are saved by the browser, because digits of registers are dynamically reloaded by the code depending on registers status. Lamps, instead, are just turned on/off by changing the z-index of the "light on" lamp image, i.e. bringing it to foreground or sending to background.
 
 # display.js
 
@@ -91,7 +95,7 @@ Lamps codes:
 (see lamps codes in section "prolog.js")
 
 # setAlert(lamp)
-Turn on alert lamps. Not operational if alert aTEST_LIGHTS (=13) is set to true. Alert `aTEST_LIGHTS` is on after V35E command (`beginLightTest()`). It is turned off by `endLightTest()` in `verbsReg.js`.
+Turn on alert lamps. Not operational if alert aTEST_LIGHTS (=13) is set to true. Alert `aTEST_LIGHTS` is on after V35E command (`beginLightTest()`). It is turned off by `endLightTest()` in `verbsReg.js` (V36E command).
 
 
 # resetAlert(lamp)
