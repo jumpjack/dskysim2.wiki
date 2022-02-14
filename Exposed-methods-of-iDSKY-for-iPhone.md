@@ -41,3 +41,15 @@ Delete all digits. No 00000, no 88888, just 5 blanks.
 
 ## BLANKALL()
 Delete all digits of all registers.
+
+# dsky.js
+
+## dskyOn(AGCname)
+AGCname = "LGC" or others
+
+Turns on the dsky, starting the cycle which monitors the "flash flags" (doFlashUpdate()):
+
+ - FlashVN: flash verb+noun
+ - FlashKeyRel: flash Key Release lamp (KEY REL)
+ - FlashError: flash Operator Error lamp (OPR ERR)
+
