@@ -1,4 +1,4 @@
-iDSKY, just like DSKYSIM, is an AGC+DSKY simulator entirely written in HTML and javascript; it's interface is quite more realistici than the minimalist DSKYSIM interface, being a more modern SW:
+iDSKY, just like DSKYSIM, is an AGC+DSKY simulator entirely written in HTML and javascript; it's interface is quite more realistic than the minimalist DSKYSIM interface, being a more modern SW:
 
 ![immagine](https://user-images.githubusercontent.com/1620953/153858727-e1c37aa6-985b-45ea-8029-de56c06eb167.png)
 
@@ -67,7 +67,7 @@ Turns on the dsky, starting the cycle which monitors the "flash flags" (doFlashU
 
 
 
-# pinball.js
+# prolog.js 
 
 Lamps codes:
 - aVEL         = 1
@@ -86,6 +86,9 @@ Lamps codes:
 - aSTBY        = 14
 - aRESTART     = 15
 
+# pinball.js
+
+(see lamps codes in section "prolog.js")
 
 # setAlert(lamp)
 Turn on alert lamps. Not operational if alert aTEST_LIGHTS (=13) is set to true. Alert `aTEST_LIGHTS` is on after V35E command (`beginLightTest()`). It is turned off by `endLightTest()` in `verbsReg.js`.
