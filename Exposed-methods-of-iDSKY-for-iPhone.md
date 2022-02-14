@@ -14,6 +14,7 @@ Behind the scenes, apart from the full AGC emulator, there is the code which han
     - programmatically, at high level, by putting at 0 ("resetting") the flag named "COMPUTER", by using `resetFlag(bit)`:
         - `resetFlag(COMPUTER)`
         - `agcInit()`
+    - programmatically, at the highest level: `dskyOn("LGC")` will restart DSKY in "Lunar module mode", `dskyOn("CMC")` will restart DSKY in "Command Module mode".
 
 See `memory.js` file, line 109 and following for detailed explanation.
 
