@@ -4,15 +4,16 @@ iDSKY, just like DSKYSIM, is an AGC+DSKY simulator entirely written in HTML and 
 
 Behind the scenes, apart from the full AGC emulator, there is the code which handles the display; here it is a list of methods useful to interface the DSKY to a "telemetry replayer". 
 
-** IMPORTANT NOTES **
+**IMPORTANT NOTES**
 1) At first start, iDSKY is run into "Command Module mode", i.e. it shows the DSKY of Command Module, which lacks ALT and VEL lamps; to restart the interface in "Lunar Module mode", you must set the bit 8 of FLAGWRD 5 to 0 rather than 1; you can do in 3 ways:
- - by hand, by inputting a specific verb/noun sequence in the DSKY, or force the contents of FLAGWRD5 and restart the page:
- - programmatically, at low level:
-    - Set FLAGWRD5 to correct value:  `e[FLAGWRD0 + 5] = 0 << 7` (The "0" is the value of the bit; use "1" to enable the "Command Module mode"
-    - Restart iDSKY: `agcInit()`
- - programmatically, at high level, putting at 0 ("resetting") the flag named "COMPUTER", by using `resetFlag(bit)`:
-    - `resetFlag(COMPUTER)`
-    - `agcInit()`
+ - by hand, by inputting a specific verb/noun sequence in the DSKY, or
+ - by forcing the contents of FLAGWRD5 and restarting the page:
+    - programmatically, at low level:
+        - Set FLAGWRD5 to correct value:  `e[FLAGWRD0 + 5] = 0 << 7` (The "0" is the value of the bit; use "1" to enable the "Command Module mode")
+        - Restart iDSKY: `agcInit()`
+    - programmatically, at high level, by putting at 0 ("resetting") the flag named "COMPUTER", by using `resetFlag(bit)`:
+        - `resetFlag(COMPUTER)`
+        - `agcInit()`
 
 See `memory.js` file, line 109 and following for detailed explanation.
 
