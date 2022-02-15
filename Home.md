@@ -1,3 +1,4 @@
  - [Methods of original dskysim source](https://github.com/jumpjack/dskysim/wiki/Dskysim-methods)
+ - [Methods of iDSKY simulator](https://github.com/jumpjack/dskysim2/wiki/Exposed-methods-of-iDSKY-for-iPhone)
  - [Reverse engineering and decoding](https://github.com/jumpjack/dskysim/wiki/Decoding-AGC-telemetries) of [raw Apollo 11 telemetries](http://www.ibiblio.org/apollo/Documents/apollo_11_computer_words.pdf)  (Single pages of telemetries in high reslution: [link](https://ia902308.us.archive.org/view_archive.php?archive=/27/items/apollo_11_computer_words/apollo_11_computer_words_jp2.zip))
  - [Original help of original dskysim](https://github.com/jumpjack/dskysim/wiki/Original-help)
