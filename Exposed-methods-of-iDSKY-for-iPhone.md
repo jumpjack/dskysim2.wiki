@@ -106,3 +106,17 @@ Turn off alert lamps.
 ## testAlert(lamp)
 Returns the on/off status of the lamp
 
+# Fail registers (program alarms)
+
+To load an alarm code into fail registers (FAILREG 0, 1 and 2), use:
+
+`eStore(FAILREG, decimalNumber)`
+
+Example: to store code which is displayed as "01202", you must store the decimal number corresponding to octal 1202,which is  642:
+
+`eStore(1, 842)`
+
+Then, if you press V05N09E or V5N9E on the dsky, you will see the infamous "1202 alarm" on the display:
+
+![image](https://user-images.githubusercontent.com/1620953/157447846-5c4448ea-bb9a-4a92-98b2-6583686a034f.png)
+
