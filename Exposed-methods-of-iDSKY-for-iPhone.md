@@ -24,7 +24,7 @@ See `memory.js` file, line 109 and following for detailed explanation.
 
 # display.js
 
-## showSP(register, number)
+## [showSP](https://github.com/ehdorrii/idsky/blob/86a14f35ea552b9d89ecc204969b1ad8b04d38a9/js/display.js#L150)(register, number)
 Shows the specified 5-digit number in specified register, in decimal format.
 
 Possibly "SP" stands for "Single Precision"; the method shows 5-digit number in specified register, unlike the twin method showDP(register, number), which shows a 10-digits number divided in registers 1 and 2.
@@ -45,13 +45,13 @@ Example:
 ## showMMSS(register, number)
 Converts centiseconds in hour and minutes and display in specified register.
 
-## DSPVV(verb)
+## [DSPVV](https://github.com/ehdorrii/idsky/blob/86a14f35ea552b9d89ecc204969b1ad8b04d38a9/js/display.js#L312)(verb)
 Shows specified verb.
 
-## DSPNN(noun)
+## [DSPNN](https://github.com/ehdorrii/idsky/blob/86a14f35ea552b9d89ecc204969b1ad8b04d38a9/js/display.js#L319)(noun)
 Shows specified noun.
 
-## DSPMM(progam)
+## [DSPMM](https://github.com/ehdorrii/idsky/blob/86a14f35ea552b9d89ecc204969b1ad8b04d38a9/js/display.js#L305)(program)
 Shows specified program.
 
 ## clearRegister(register)
@@ -99,6 +99,34 @@ Lamps codes:
 ## setAlert(lamp)
 Turn on alert lamps. Not operational if alert aTEST_LIGHTS (=13) is set to true. Alert `aTEST_LIGHTS` is on after V35E command (`beginLightTest()`). It is turned off by `endLightTest()` in `verbsReg.js` (V36E command).
 
+[Possible values](https://github.com/ehdorrii/idsky/blob/86a14f35ea552b9d89ecc204969b1ad8b04d38a9/js/prolog.js#L184)s:
+
+- const aVEL         = 1;
+- const aNO_ATT      = 2;
+- const aALT         = 3;
+- const aGIMBAL_LOCK = 4;
+- const aTRACKER     = 5;
+- const aPROG        = 6; <<- use this to simulate PROGRAM ALARM 1201/1202
+- const aCOMP_ACTY   = 7;
+- const aUPLINK_ACTY = 8;
+- const aTEMP        = 9;
+- const aKEY_REL     = 10;
+- const aVN_FLASH    = 11;
+- const aOPR_ERR     = 12;
+- const aTEST_LIGHTS = 13;
+- const aSTBY        = 14;
+- const aRESTART     = 15;
+
+Simulating 1202 alarm:
+
+```
+setAlert(aPROG);
+showOctal(1,642); // 642 is octal for 1202
+showOctal(2,0);
+showOctal(3,0);
+DSPVV(5); // shows Verb 5
+DSPNN(9); // shows Noun 9; V05N09E means "show FAILREG+0,1,2 contents in registers 1,2,3; it was typed by astronauts to display alarm code on DSKY)
+```
 
 ## resetAlert(lamp)
 Turn off alert lamps.
