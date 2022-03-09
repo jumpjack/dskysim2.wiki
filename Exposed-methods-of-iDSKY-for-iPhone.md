@@ -1,4 +1,4 @@
-iDSKY, just like DSKYSIM, is an AGC+DSKY simulator entirely written in HTML and javascript; it's interface is quite more realistic than the minimalist DSKYSIM interface, being a more modern SW:
+[iDSKY](http://idsky.genedorr.com/iDSKY.html) (DSKY for iPhone), just like DSKYSIM, is an AGC+DSKY simulator entirely written in HTML and javascript; it's interface is quite more realistic than the minimalist DSKYSIM interface, being a more modern SW (see also official and up-to-date repository [https://github.com/ehdorrii/idsky](here)), forked and "live" [here](https://jumpjack.github.io/idsky/iDSKY.html)):
 
 ![immagine](https://user-images.githubusercontent.com/1620953/153858727-e1c37aa6-985b-45ea-8029-de56c06eb167.png)
 
